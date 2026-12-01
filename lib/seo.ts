@@ -33,19 +33,22 @@ export function createMetadata({
   type = "website",
   publishedTime,
 }: PageSeo): Metadata {
-  const canonical = path && path !== "/" ? (path.startsWith("/") ? path : `/${path}`) : "/";
+  const pathname =
+    !path || path === "/" ? "/" : path.startsWith("/") ? path : `/${path}`;
+  // مطلق ليطابق NEXT_PUBLIC_SITE_URL (بدون www إن كان النطاق الرسمي كذلك).
+  const canonical = absoluteUrl(pathname);
   const fullTitle = brandedTitle(title);
   const ogImage =
     image === DEFAULT_IMAGE
-      ? [{ url: image, width: 1024, height: 1024, alt: fullTitle }]
-      : [{ url: image, alt: fullTitle }];
+      ? [{ url: absoluteUrl(image), width: 1024, height: 1024, alt: fullTitle }]
+      : [{ url: image.startsWith("http") ? image : absoluteUrl(image), alt: fullTitle }];
 
   return {
     title: title.includes(siteConfig.name) ? { absolute: fullTitle } : title,
     description,
+    // موقع عربي واحد فقط — لا نضع hreflang ذاتي بلا نسخ بديلة بلغات/مناطق أخرى.
     alternates: {
       canonical,
-      languages: { "ar-SA": canonical },
     },
     openGraph: {
       title: fullTitle,
@@ -61,7 +64,7 @@ export function createMetadata({
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: [image],
+      images: [image.startsWith("http") ? image : absoluteUrl(image)],
     },
   };
 }

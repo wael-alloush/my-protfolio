@@ -7,14 +7,17 @@ import Link from "next/link";
 export function LogoMark({
   className,
   eager = false,
+  /** فارغ عندما يكون بجانب اسم ظاهر أو داخل رابط له aria-label */
+  alt = `شعار ${siteConfig.name}`,
 }: {
   className?: string;
   eager?: boolean;
+  alt?: string;
 }) {
   return (
     <Image
       src="/brand/logo-mark.png"
-      alt=""
+      alt={alt}
       width={925}
       height={520}
       sizes="(max-width: 640px) 50px, 72px"

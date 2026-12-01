@@ -49,16 +49,17 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
+  // لا نضع canonical هنا حتى لا ترثه الصفحات الداخلية نحو الرئيسية.
   openGraph: {
     type: "website",
     locale: siteConfig.locale,
     siteName: siteConfig.name,
     title: siteConfig.title,
     description: siteConfig.description,
-    url: "/",
+    url: siteConfig.url,
     images: [
       {
-        url: "/brand/logo-on-dark.png",
+        url: `${siteConfig.url}/brand/logo-on-dark.png`,
         width: 1024,
         height: 1024,
         alt: siteConfig.name,
@@ -69,7 +70,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteConfig.title,
     description: siteConfig.description,
-    images: ["/brand/logo-on-dark.png"],
+    images: [`${siteConfig.url}/brand/logo-on-dark.png`],
   },
 };
 

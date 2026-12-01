@@ -31,9 +31,8 @@ function ThumbRow({
             >
               <Image
                 src={project.image}
-                alt={
-                  copy === 0 ? `${home.portfolio.thumbAlt} ${project.name}` : ""
-                }
+                // نص بديل دائماً؛ القائمة المكررة aria-hidden فلا تُقرأ مرتين.
+                alt={`${home.portfolio.thumbAlt} ${project.name}`}
                 fill
                 sizes="(max-width: 640px) 160px, 255px"
                 className="object-cover object-top"

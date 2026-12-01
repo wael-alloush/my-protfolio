@@ -7,6 +7,8 @@ export const metadata: Metadata = {
   title: "الصفحة غير موجودة",
   description: "الصفحة التي طلبتها غير موجودة على موقع وائل العلوش.",
   robots: { index: false, follow: false },
+  // بلا canonical حتى لا تُوجَّه صفحات 404 إلى الرئيسية بالخطأ.
+  alternates: {},
 };
 
 /*
