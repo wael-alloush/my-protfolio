@@ -24,7 +24,7 @@ export function Hero() {
       <div className="glow-orb pointer-events-none absolute inset-x-0 top-0 mx-auto h-96 w-[min(100%,40rem)] opacity-80" />
       <Container className="relative text-center">
         <motion.h1 {...rise(0)}>
-          <span className="mx-auto block w-fit text-[1.875rem] font-extralight leading-[1.3] text-brand-cream sm:text-5xl sm:leading-[1.3] lg:text-[3.75rem] lg:leading-19.5">
+          <span className="mx-auto block w-fit text-[1.875rem] font-light leading-[1.3] text-brand-cream sm:text-5xl sm:leading-[1.3] lg:text-[3.75rem] lg:leading-19.5">
             {hero.line1}
           </span>
           <span className="mx-auto mt-3 block w-fit text-[2.25rem] font-bold leading-[1.3] text-brand-cream sm:text-6xl sm:leading-[1.3] lg:mt-4 lg:text-[3.9375rem] lg:leading-21.25">

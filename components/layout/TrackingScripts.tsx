@@ -1,7 +1,9 @@
 import type { AdsConfig } from "@/lib/site";
 import Script from "next/script";
 
-/** يحقن فقط المعرّفات المعبأة من لوحة التحكم. */
+/** يحقن فقط المعرّفات المعبأة من لوحة التحكم — بعد اكتمال التحميل حتى لا ينافس LCP. */
+const strategy = "lazyOnload" as const;
+
 export function TrackingScripts({ ads }: { ads: AdsConfig }) {
   const {
     gtmId,
@@ -17,7 +19,7 @@ export function TrackingScripts({ ads }: { ads: AdsConfig }) {
     <>
       {gtmId ? (
         <>
-          <Script id="gtm-script" strategy="afterInteractive">{`
+          <Script id="gtm-script" strategy={strategy}>{`
             (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
             new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
             j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
@@ -40,10 +42,10 @@ export function TrackingScripts({ ads }: { ads: AdsConfig }) {
         <>
           <Script
             id="google-ads"
-            strategy="afterInteractive"
+            strategy={strategy}
             src={`https://www.googletagmanager.com/gtag/js?id=${googleAdsId}`}
           />
-          <Script id="google-ads-config" strategy="afterInteractive">{`
+          <Script id="google-ads-config" strategy={strategy}>{`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
@@ -54,7 +56,7 @@ export function TrackingScripts({ ads }: { ads: AdsConfig }) {
 
       {metaPixelId ? (
         <>
-          <Script id="meta-pixel" strategy="afterInteractive">{`
+          <Script id="meta-pixel" strategy={strategy}>{`
             !function(f,b,e,v,n,t,s)
             {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
             n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -80,7 +82,7 @@ export function TrackingScripts({ ads }: { ads: AdsConfig }) {
       ) : null}
 
       {tiktokPixelId ? (
-        <Script id="tiktok-pixel" strategy="afterInteractive">{`
+        <Script id="tiktok-pixel" strategy={strategy}>{`
           !function (w, d, t) {
             w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];
             ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],
@@ -98,7 +100,7 @@ export function TrackingScripts({ ads }: { ads: AdsConfig }) {
       ) : null}
 
       {snapchatPixelId ? (
-        <Script id="snapchat-pixel" strategy="afterInteractive">{`
+        <Script id="snapchat-pixel" strategy={strategy}>{`
           (function(e,t,n){if(e.snaptr)return;var a=e.snaptr=function()
           {a.handleRequest?a.handleRequest.apply(a,arguments):a.queue.push(arguments)};
           a.queue=[];var s='script';r=t.createElement(s);r.async=!0;
@@ -111,7 +113,7 @@ export function TrackingScripts({ ads }: { ads: AdsConfig }) {
 
       {linkedinPartnerId ? (
         <>
-          <Script id="linkedin-insight" strategy="afterInteractive">{`
+          <Script id="linkedin-insight" strategy={strategy}>{`
             _linkedin_partner_id = "${linkedinPartnerId}";
             window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
             window._linkedin_data_partner_ids.push(_linkedin_partner_id);
@@ -139,7 +141,7 @@ export function TrackingScripts({ ads }: { ads: AdsConfig }) {
       ) : null}
 
       {clarityId ? (
-        <Script id="microsoft-clarity" strategy="afterInteractive">{`
+        <Script id="microsoft-clarity" strategy={strategy}>{`
           (function(c,l,a,r,i,t,y){
             c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
             t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;

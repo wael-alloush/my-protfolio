@@ -3,9 +3,9 @@ import { cn } from "@/lib/cn";
 import { Fragment } from "react";
 
 const headingTones: Record<TextTone, string> = {
-  light: "font-extralight text-brand-cream",
-  strong: "font-extrabold text-brand-cream",
-  accent: "font-extrabold text-brand-accent",
+  light: "font-light text-brand-cream",
+  strong: "font-bold text-brand-cream",
+  accent: "font-bold text-brand-accent",
 };
 
 const bodyTones: Record<TextTone, string> = {

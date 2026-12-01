@@ -46,7 +46,7 @@ export async function FinalCta({
             <h2 className="relative isolate mx-auto w-fit text-h2 sm:text-[2.25rem] lg:text-[2.75rem]">
               <Asterisk />
               {title ? (
-                <span className="font-extrabold text-brand-cream">{title}</span>
+                <span className="font-bold text-brand-cream">{title}</span>
               ) : (
                 <HeadingLines lines={home.cta.titleLines} />
               )}
