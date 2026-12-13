@@ -25,7 +25,7 @@ export async function ServiceDetail({
         <div className="pointer-events-none absolute -end-20 bottom-0 h-56 w-56 rounded-full bg-brand-secondary/10 blur-3xl" />
         <Container className="relative py-14 lg:py-20">
           <div className="grid items-end gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16">
-            <Reveal>
+            <div>
               <p className="text-sm font-medium text-brand-muted">
                 <Link
                   href="/services"
@@ -74,7 +74,7 @@ export async function ServiceDetail({
                   شاهد أعمالي
                 </Button>
               </div>
-            </Reveal>
+            </div>
 
             <Reveal delay={0.12} className="hidden lg:block">
               <div className="relative flex h-44 w-44 items-center justify-center rounded-brand-2xl border border-brand-border/60 bg-brand-card/40">

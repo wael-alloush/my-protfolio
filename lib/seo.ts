@@ -1,3 +1,4 @@
+import { marketPricing, sarRange } from "@/content/pricing";
 import type { Metadata } from "next";
 import { activeSocialLinks, siteConfig, type SiteConfig } from "@/lib/site";
 
@@ -121,6 +122,10 @@ export function businessJsonLd(site: SiteConfig = siteConfig) {
       { "@type": "City", name: "الدمام" },
     ],
     availableLanguage: ["Arabic", "ar"],
+    priceRange: sarRange(
+      Math.min(...marketPricing.projects.map((item) => item.low)),
+      Math.max(...marketPricing.projects.map((item) => item.high)),
+    ),
     serviceType: [
       "تصميم موقع إلكتروني",
       "تصميم صفحة هبوط",
@@ -186,6 +191,32 @@ export function articleJsonLd(post: {
     image: absoluteUrl(DEFAULT_IMAGE),
     author: { "@id": `${siteConfig.url}/#person` },
     publisher: { "@id": `${siteConfig.url}/#business` },
+  };
+}
+
+export function pricingFaqJsonLd() {
+  const projectQuestions = marketPricing.projects.map((item) => ({
+    "@type": "Question",
+    name: `كم تكلفة ${item.name} في السعودية؟`,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: `سعر ${item.name} لدى وائل العلوش يقع بين ${sarRange(item.low, item.high)}. ${item.note}. ${marketPricing.disclaimer}`,
+    },
+  }));
+
+  const annualQuestions = marketPricing.annual.map((item) => ({
+    "@type": "Question",
+    name: `كم تبلغ تكلفة ${item.name} سنوياً؟`,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: `النطاق التقريبي ${sarRange(item.low, item.high)} في السنة. ${item.note}.`,
+    },
+  }));
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [...projectQuestions, ...annualQuestions],
   };
 }
 

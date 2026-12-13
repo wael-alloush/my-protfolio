@@ -1,3 +1,4 @@
+import { MarketPriceTable } from "@/components/blog/MarketPriceTable";
 import { MdxContent } from "@/components/blog/MdxContent";
 import { PostCta } from "@/components/blog/PostCta";
 import { PageHero } from "@/components/sections/PageHero";
@@ -5,7 +6,12 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { Container } from "@/components/ui/Container";
 import { getPost, getPosts } from "@/lib/content";
 import { formatDate } from "@/lib/format";
-import { articleJsonLd, breadcrumbJsonLd, createMetadata } from "@/lib/seo";
+import {
+  articleJsonLd,
+  breadcrumbJsonLd,
+  createMetadata,
+  pricingFaqJsonLd,
+} from "@/lib/seo";
 import { getSiteConfig } from "@/lib/settings";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -47,6 +53,7 @@ export default async function BlogPostPage({ params }: Props) {
             { name: "المدونة", path: "/blog" },
             { name: post.title, path: `/blog/${post.slug}` },
           ]),
+          ...(post.slug === "website-design-cost" ? [pricingFaqJsonLd()] : []),
         ]}
       />
 
@@ -64,6 +71,7 @@ export default async function BlogPostPage({ params }: Props) {
       <section className="pb-16 pt-4 sm:pb-20 lg:pb-24">
         <Container>
           <div className="mx-auto max-w-3xl">
+            {post.slug === "website-design-cost" ? <MarketPriceTable /> : null}
             <MdxContent content={post.content} />
             <PostCta slug={post.slug} />
             <p className="mt-10 text-sm text-brand-muted">

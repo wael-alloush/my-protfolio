@@ -63,6 +63,37 @@ export async function syncFileServices(connection: PoolConnection, now: string) 
   }
 }
 
+/**
+ * المقالات الموجودة كملفات تُحدَّث مع كل تشغيل حتى يطابق الموقع المنشور
+ * النص الذي في المستودع. المقالات المنشأة من لوحة التحكم فقط لا تُمس.
+ */
+export async function syncFilePosts(connection: PoolConnection, now: string) {
+  for (const post of getAllPosts()) {
+    await connection.query(
+      `INSERT INTO wa_posts
+        (slug, title, description, category, content, published_on, status, seo_title, seo_description, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, 'published', '', '', ?)
+       ON DUPLICATE KEY UPDATE
+        title = VALUES(title),
+        description = VALUES(description),
+        category = VALUES(category),
+        content = VALUES(content),
+        published_on = VALUES(published_on),
+        status = 'published',
+        updated_at = VALUES(updated_at)`,
+      [
+        post.slug,
+        post.title,
+        post.description,
+        post.category,
+        post.content.trim(),
+        post.date,
+        now,
+      ],
+    );
+  }
+}
+
 /** ينقل المقالات والخدمات والمشاريع الموجودة في الملفات إلى قاعدة البيانات. */
 export async function seedContent(connection: PoolConnection, now: string) {
   for (const post of getAllPosts()) {

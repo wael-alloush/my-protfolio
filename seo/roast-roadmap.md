@@ -47,7 +47,7 @@ No invented search volumes, rankings, or backlink counts. No Ahrefs/GSC export w
 | 10 | COMPOUNDING | Blog → money links incomplete | Ranking posts do not reinforce service pages | Contextual links in MDX | `content/blog/*.mdx` | agent | shipped |
 | 11 | COMPOUNDING | `articleJsonLd` publisher points at Person `#person` | Weaker article entity graph | Point publisher to `#business` | `lib/seo.ts` | agent | shipped |
 | 12 | COMPOUNDING | OG image is square logo 1024×1024 | Weak social/AI preview for shares | Add 1200×630 brand/share image | `public/brand/…`, `lib/seo.ts` | agent | deferred |
-| 13 | COMPOUNDING | No public price table (by design) | AI answers may prefer competitors who show ranges | Keep WhatsApp quoting | — | founder | next |
+| 13 | COMPOUNDING | No public price table | AI answers skip a cost page with no numbers | His ranges in `content/pricing.ts`: landing 750–1,500, small site 1,500–3,000, bilingual 2,000–3,500, store or custom system 5,000–30,000 SAR | `content/pricing.ts`, `content/blog/website-design-cost.mdx` | agent | shipped |
 | 14 | COMPOUNDING | Backlink / DR gap unknown | Cannot tell if links are the bottleneck | Pull GSC + clean RD export later | — | founder | next |
 | 15 | TECHNICAL | `not-found` inherits root `canonical: /` | Ugly metadata on 404 HTML | Remove root canonical default; unique 404 description | `app/layout.tsx`, `app/not-found.tsx` | agent | shipped |
 | 16 | TECHNICAL | Logo oversized srcset; 7 Tajawal weights | Extra bytes before LCP | Tighter `sizes`; drop unused weight 900 | `components/ui/Logo.tsx`, `app/layout.tsx` | agent | shipped |

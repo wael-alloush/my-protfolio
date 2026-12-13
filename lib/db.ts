@@ -1,4 +1,4 @@
-import { seedContent, syncFileServices } from "@/lib/seed";
+import { seedContent, syncFilePosts, syncFileServices } from "@/lib/seed";
 import mysql from "mysql2/promise";
 import type { Pool, ResultSetHeader, RowDataPacket } from "mysql2/promise";
 
@@ -156,6 +156,7 @@ async function migrate(pool: Pool) {
     }
     // الخدمات الأساسية في الملفات تُحدَّث دائماً حتى تظهر الصياغة الجديدة بعد النشر.
     await syncFileServices(connection, nowUtc());
+    await syncFilePosts(connection, nowUtc());
     await connection.commit();
   } catch (error) {
     await connection.rollback();
