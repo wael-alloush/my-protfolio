@@ -3,10 +3,12 @@ import { Card } from "@/components/ui/Card";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { Section } from "@/components/ui/Section";
 import { common } from "@/content/ar";
+import { presentProject } from "@/content/project-cases";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getProject, getProjects } from "@/lib/content";
 import { breadcrumbJsonLd, createMetadata, projectJsonLd } from "@/lib/seo";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -21,8 +23,9 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const project = await getProject(slug);
   if (!project) return {};
+  const presentation = presentProject(project);
   return createMetadata({
-    title: project.seoTitle || project.name,
+    title: presentation.seoTitle,
     description: project.seoDescription || project.summary,
     path: `/portfolio/${project.slug}`,
     image: project.image,
@@ -33,12 +36,13 @@ export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
   const project = await getProject(slug);
   if (!project) notFound();
+  const presentation = presentProject(project);
 
   return (
     <>
       <JsonLd
         data={[
-          projectJsonLd(project),
+          projectJsonLd({ ...project, name: presentation.heading }),
           breadcrumbJsonLd([
             { name: "الرئيسية", path: "/" },
             { name: "أعمالي", path: "/portfolio" },
@@ -52,7 +56,7 @@ export default async function ProjectPage({ params }: Props) {
             <p className="text-sm font-medium text-brand-accent">
               {project.category}
             </p>
-            <h1 className="mt-2 text-display">{project.name}</h1>
+            <h1 className="mt-2 text-display">{presentation.heading}</h1>
             <p className="mt-4 text-lg text-brand-muted">{project.summary}</p>
             {project.points.length > 0 ? (
               <ul className="mt-6 flex flex-wrap gap-2">
@@ -76,6 +80,22 @@ export default async function ProjectPage({ params }: Props) {
                 العودة للأعمال
               </Button>
             </div>
+            {presentation.service ? (
+              <p className="mt-6 text-base leading-8 text-brand-muted">
+                {presentation.service.href === "/contact"
+                  ? "نطاق نظام مشابه يُحدَّد من "
+                  : "الخدمة المناسبة لهذا النوع: "}
+                <Link
+                  href={presentation.service.href}
+                  className="font-medium text-brand-cream transition duration-brand hover:text-brand-accent"
+                >
+                  {presentation.service.href === "/contact"
+                    ? "صفحة التواصل"
+                    : presentation.service.label}
+                </Link>
+                .
+              </p>
+            ) : null}
           </div>
           <div className="relative aspect-4/3 overflow-hidden rounded-brand-lg border border-brand-cream/10 shadow-medium">
             <Image
@@ -89,10 +109,10 @@ export default async function ProjectPage({ params }: Props) {
           </div>
         </div>
       </Section>
-      {project.sections.length > 0 ? (
+      {presentation.sections.length > 0 ? (
         <Section className="bg-brand-surface">
           <div className="mx-auto max-w-3xl space-y-5">
-            {project.sections.map((section) => (
+            {presentation.sections.map((section) => (
               <Card key={section.title}>
                 <h2 className="text-xl font-extrabold text-brand-cream">
                   {section.title}
