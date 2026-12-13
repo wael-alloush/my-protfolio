@@ -1,3 +1,4 @@
+import { citiesPhrase, marketsPhrase } from "@/content/markets";
 import { marketPricingSummary } from "@/content/pricing";
 
 export type ServiceSection = {
@@ -62,8 +63,8 @@ export const services: Service[] = [
         body: "الموقع الإلكتروني مناسب للحضور الرسمي وشرح عدة خدمات. صفحة الهبوط مناسبة لحملة أو عرض واحد. ويمكن الجمع بينهما حسب خطة التسويق.",
       },
       {
-        title: "كم تتكلف البداية في السعودية؟",
-        body: `${marketPricingSummary()} الخدمة متاحة للأنشطة في الرياض وجدة والدمام وبقية المدن، والتنفيذ عن بعد مع اتفاق مكتوب قبل البدء.`,
+        title: "كم تتكلف البداية؟",
+        body: `${marketPricingSummary()} الخدمة لأنشطة في ${marketsPhrase()} — ${citiesPhrase()} وغيرها — والتنفيذ عن بُعد مع اتفاق مكتوب قبل البدء.`,
       },
     ],
   },

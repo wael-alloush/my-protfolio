@@ -117,9 +117,14 @@ export function businessJsonLd(site: SiteConfig = siteConfig) {
       addressLocality: "الرياض",
     },
     areaServed: [
+      { "@type": "Country", name: "Saudi Arabia" },
+      { "@type": "Country", name: "Syria" },
       { "@type": "City", name: "الرياض" },
       { "@type": "City", name: "جدة" },
       { "@type": "City", name: "الدمام" },
+      { "@type": "City", name: "دمشق" },
+      { "@type": "City", name: "حلب" },
+      { "@type": "City", name: "اللاذقية" },
     ],
     availableLanguage: ["Arabic", "ar"],
     priceRange: sarRange(
@@ -197,7 +202,7 @@ export function articleJsonLd(post: {
 export function pricingFaqJsonLd() {
   const projectQuestions = marketPricing.projects.map((item) => ({
     "@type": "Question",
-    name: `كم تكلفة ${item.name} في السعودية؟`,
+    name: `كم تكلفة ${item.name} في السعودية وسوريا؟`,
     acceptedAnswer: {
       "@type": "Answer",
       text: `سعر ${item.name} لدى وائل العلوش يقع بين ${sarRange(item.low, item.high)}. ${item.note}. ${marketPricing.disclaimer}`,
@@ -232,7 +237,10 @@ export function serviceJsonLd(service: {
     description: service.description,
     url: absoluteUrl(`/services/${service.slug}`),
     provider: { "@id": `${siteConfig.url}/#business` },
-    areaServed: "SA",
+    areaServed: [
+      { "@type": "Country", name: "Saudi Arabia" },
+      { "@type": "Country", name: "Syria" },
+    ],
   };
 }
 
